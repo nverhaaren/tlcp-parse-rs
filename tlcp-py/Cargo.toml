@@ -11,4 +11,4 @@ crate-type = ["cdylib"]
 [dependencies]
 # Renamed because [lib].name = "tlcp" shadows the bare crate name inside this crate.
 tlcp-core = { package = "tlcp", path = "../tlcp" }
-pyo3 = { version = "0.22", features = ["abi3-py310", "extension-module"] }
+pyo3 = { version = "0.28", features = ["abi3-py310", "extension-module"] }

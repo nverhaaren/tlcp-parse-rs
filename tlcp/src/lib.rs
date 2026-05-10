@@ -91,6 +91,10 @@ impl ParsedExpr {
         bindings.insert(Identifier("#arg".into()), Value::Option(Some(Value::Nat(arg).into())).into());
         unwrap_or_clone(self.0.evaluate_impl(&mut bindings))
     }
+
+    pub fn evaluate_with_bindings<'expr>(&'expr self, mut bindings: Bindings<'expr, ExprAnnotation>) -> ExprValue {
+        unwrap_or_clone(self.0.evaluate_impl(&mut bindings))
+    }
 }
 
 // Expect this trait to become more complex soon...
