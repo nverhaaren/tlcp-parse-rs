@@ -169,6 +169,7 @@ impl<'expr, A: Annotation> From<Value<'expr, A>> for DetachedValue {
 #[pymethods]
 impl PyExpr {
     fn evaluate(&self) -> PyResult<DetachedValue> {
+        self.0.compute_type().map_err(|e| PyRuntimeError::new_err(format!("{}", e)))?;
         Ok(self.0.evaluate().into())
     }
 }
